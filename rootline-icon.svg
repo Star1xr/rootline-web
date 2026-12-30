@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Rootline source trace">
+  <rect x="1" y="1" width="126" height="126" rx="18" fill="#222620"/>
+  <g stroke="#6b7567" stroke-width="1.5" fill="none"><path d="M18 22h14m-14 0v14m92 70H96m14 0V92M19 49v12m90 6v12"/><path d="M34 17h60M34 111h60" stroke-dasharray="2 5"/></g>
+  <path d="M28 34 78 22 103 41 52 53zM28 52l24 19 51-12M28 70l24 19 51-12M28 88l24 18 51-12" fill="none" stroke="#e8e9df" stroke-width="4" stroke-linejoin="bevel"/>
+  <path d="M52 53v18 18 17" stroke="#a2a89b" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M78 22 78 49 67 52 67 75 80 85 80 99" stroke="#bf4c3b" stroke-width="4" fill="none" stroke-linejoin="bevel"/>
+  <rect x="74" y="18" width="8" height="8" fill="#bf4c3b"/><rect x="76" y="95" width="8" height="8" fill="#bf4c3b"/>
+  <path d="M36 41l14 11m7-10 14-3M36 58l10 8M88 62l10-2" stroke="#9da794" stroke-width="2" stroke-linecap="square"/>
+</svg>

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Installation and command examples for the Rootline repository inspection CLI.">
+<title>Rootline | CLI reference</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20role%3D%22img%22%20aria-label%3D%22Rootline%20source%20trace%22%3E%0A%20%20%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%22126%22%20height%3D%22126%22%20rx%3D%2218%22%20fill%3D%22%23222620%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%236b7567%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M18%2022h14m-14%200v14m92%2070H96m14%200V92M19%2049v12m90%206v12%22%2F%3E%3Cpath%20d%3D%22M34%2017h60M34%20111h60%22%20stroke-dasharray%3D%222%205%22%2F%3E%3C%2Fg%3E%0A%20%20%3Cpath%20d%3D%22M28%2034%2078%2022%20103%2041%2052%2053zM28%2052l24%2019%2051-12M28%2070l24%2019%2051-12M28%2088l24%2018%2051-12%22%20fill%3D%22none%22%20stroke%3D%22%23e8e9df%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22bevel%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M52%2053v18%2018%2017%22%20stroke%3D%22%23a2a89b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%223%203%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M78%2022%2078%2049%2067%2052%2067%2075%2080%2085%2080%2099%22%20stroke%3D%22%23bf4c3b%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linejoin%3D%22bevel%22%2F%3E%0A%20%20%3Crect%20x%3D%2274%22%20y%3D%2218%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23bf4c3b%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2295%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23bf4c3b%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M36%2041l14%2011m7-10%2014-3M36%2058l10%208M88%2062l10-2%22%20stroke%3D%22%239da794%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22square%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #eeece5;
+  --ink: #222620;
+  --muted: #555e52;
+  --rule: #bdbeb1;
+  --green: #dce2d1;
+  --accent: #a43629;
+  --masthead-height: 76px;
+  --anchor-offset: 87px;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: var(--anchor-offset); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 Arial, Helvetica, sans-serif; }
+a { color: inherit; text-underline-offset: .23em; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 6rem, 1240px); margin-inline: auto; }
+.meta, .label, .copy, .count { font: 600 .75rem/1.4 var(--mono); letter-spacing: .065em; }
+.label { text-transform: uppercase; }
+.top { background: var(--ink); color: var(--paper); }
+/* Header geometry and interaction styles from Star1xr/star1xr.github.io. */
+.header-slot { height: var(--masthead-height); }
+.masthead { position: fixed; z-index: 19; top: 0; left: 50%; transform: translateX(-50%); width: calc(min(100%, 1440px) - 2 * clamp(22px, 5vw, 80px)); height: var(--masthead-height); display: flex; align-items: center; justify-content: space-between; color: var(--paper); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.45; transition: color .32s ease; }
+.masthead::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: calc(100vw - 24px); height: 56px; border-radius: 21px; z-index: -1; pointer-events: none; opacity: 0; background-color: rgba(224,222,215,.45); backdrop-filter: blur(0px) saturate(1); -webkit-backdrop-filter: blur(0px) saturate(1); transition: opacity .65s ease, backdrop-filter .65s ease, -webkit-backdrop-filter .65s ease, background-color .32s ease; }
+.masthead.is-floating { color: #141a16; }
+.masthead.is-floating::before { opacity: 1; backdrop-filter: blur(21px) saturate(1.12); -webkit-backdrop-filter: blur(21px) saturate(1.12); }
+.masthead.is-floating.on-dark { color: #f0f2ed; }
+.masthead.is-floating.on-dark::before { background-color: rgba(35,35,35,.48); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .masthead.is-floating::before { background-color: #deddd7; }
+  .masthead.is-floating.on-dark::before { background-color: #363636; }
+}
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 23.28px; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
+.brand::before { content: ""; width: .65rem; height: .65rem; background: #e67562; }
+.masthead nav { display: flex; gap: clamp(20px, 3vw, 46px); align-items: center; font-size: 13.58px; font-weight: 650; }
+.masthead nav a { padding: 8px 0; position: relative; text-decoration: none; }
+.masthead, .masthead a { -webkit-tap-highlight-color: transparent; }
+.masthead a:focus { outline: 2px solid currentColor; outline-offset: 5px; }
+.masthead a:focus:not(:focus-visible), .masthead[data-pointer-navigation] a:focus, .masthead a:active { outline: none; }
+.masthead nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1.5px; background: currentColor; border-radius: .75px; transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none; transition: transform .26s cubic-bezier(.2,.75,.25,1), opacity .20s ease; }
+.masthead nav a:active::after, .masthead nav a[aria-current="location"]::after { transform: scaleX(1); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .masthead:not([data-touch-navigation]) nav a:hover::after { transform: scaleX(1); opacity: 1; }
+}
+.hero { padding-block: clamp(2.8rem, 6vw, 5.4rem) clamp(2.7rem, 5.6vw, 4.8rem); }
+.hero .label { color: #bdc9ae; }
+h1, h2, h3, p { margin: 0; }
+h1 { margin-block: .55rem 1.25rem; font-size: clamp(3.2rem, 8.8vw, 8rem); letter-spacing: -.085em; line-height: .91; }
+h1 span { display: block; }
+.hero p { max-width: 36rem; color: #d5d8cd; font-size: clamp(1rem, 2vw, 1.2rem); }
+.install { display: grid; grid-template-columns: 1fr 1.6fr; align-items: center; gap: 1.25rem 3rem; padding: 1.65rem 0; }
+.install-band { background: #e0dfd6; border-bottom: 1px solid var(--rule); }
+.install h2 { font-size: 1.45rem; letter-spacing: -.045em; line-height: 1.2; }
+.install p { color: var(--muted); margin-top: .28rem; font-size: .9rem; }
+.snippet { display: flex; align-items: stretch; min-width: 0; border: 1px solid var(--rule); background: #e6e6dc; }
+.install .snippet { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+code { font-family: var(--mono); }
+.snippet code { flex: 1; min-width: 0; align-self: center; padding: .65rem .85rem; font-size: .84rem; overflow-wrap: anywhere; }
+.copy { flex: none; min-width: 5.65rem; min-height: 44px; padding-inline: .5rem; border: 0; border-left: 1px solid var(--rule); background: transparent; }
+.install .copy { border-color: #596052; }
+.copy:hover { background: #d0d8c5; color: var(--ink); }
+.reference { min-height: calc(100svh - var(--masthead-height) - 12px); padding-block: clamp(2.6rem, 6vw, 5rem); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--ink); }
+.section-head h2 { font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -.075em; line-height: 1; }
+.count { color: var(--muted); text-align: right; }
+.reference-grid { display: grid; grid-template-columns: minmax(12rem, .68fr) minmax(0, 2fr); gap: 0 clamp(1.75rem, 5vw, 5rem); }
+.search-panel { padding-top: 1.45rem; }
+.search-panel label { display: block; margin-bottom: .45rem; }
+input { display: block; width: 100%; min-height: 46px; padding: .6rem .8rem; border: 1px solid #838b7c; border-radius: 0; background: #f6f4ee; }
+input::placeholder { color: var(--muted); opacity: 1; }
+.search-panel nav { margin-top: 1.35rem; display: grid; }
+.search-panel a { font: .9rem var(--mono); padding: .7rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.search-panel a:hover { text-decoration: underline; }
+.entry { display: grid; grid-template-columns: minmax(6rem, .55fr) minmax(0, 1.65fr); gap: .7rem 1.5rem; padding: 1.45rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.entry h3 { font: 700 clamp(1.35rem, 2.6vw, 2rem)/1.2 var(--mono); letter-spacing: -.06em; }
+.entry h3::before { content: ""; display: block; width: 1.3rem; border-top: 2px solid var(--accent); margin-bottom: .55rem; }
+.entry p { margin-bottom: .85rem; color: var(--muted); }
+.empty { padding-block: 1.45rem; }
+footer { border-top: 1px solid var(--rule); }
+.footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem 1.5rem; padding-block: 1.3rem; color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 850px) {
+  .wrap { width: calc(100% - 3rem); }
+  .entry { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 2rem); }
+  .install, .reference-grid { grid-template-columns: 1fr; }
+  .install { gap: .85rem; }
+  .search-panel nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .65rem; }
+  .search-panel a { padding-block: .75rem; }
+  .search-panel { padding-bottom: .5rem; }
+}
+@media (max-width: 620px) {
+  :root { --masthead-height: 67px; }
+  .masthead::before { top: 7px; height: 53px; width: calc(100vw - 20px); }
+  .brand { font-size: 21.34px; }
+  .masthead nav { gap: 17px; font-size: 12.61px; }
+}
+@media (max-width: 340px) {
+  .masthead nav { gap: 12px; }
+}
+@media (min-width: 600px) and (max-width: 1180px) and (min-height: 540px),
+       (min-width: 600px) and (max-width: 2000px) and (min-height: 540px) and (any-pointer: coarse) {
+  :root { --masthead-height: 55.8px; --anchor-offset: 68.4px; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .masthead { width: calc(min(100%, 1008px) - 2 * clamp(21.6px, 3.78vw, 49.5px)); }
+  .masthead::before { top: 6.3px; height: 43.2px; border-radius: 16.2px; width: calc(100vw - 24px); }
+  .brand { font-size: 19.206px; }
+  .masthead nav { font-size: 11.786px; gap: clamp(15.3px, 2.52vw, 34.2px); }
+  .masthead nav a { padding: 13px 0; }
+}
+.methods { display: flex; gap: .35rem; border: 0; margin: 0 0 .5rem; padding: 0; }
+.methods label { position: relative; cursor: pointer; }
+.methods input.visually-hidden { inset: 0; width: 100%; height: 100%; margin: 0; min-height: 0; clip-path: none; opacity: 0; cursor: pointer; }
+.methods span { display: block; min-width: 3.15rem; padding: .45rem .65rem; border: 1px solid var(--rule); text-align: center; font: .82rem var(--mono); }
+.methods input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.methods input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.install-commands { display: grid; flex: 1; min-width: 0; }
+.install-commands code { grid-area: 1 / 1; align-self: start; white-space: pre-wrap; min-height: 4rem; width:100%; }
+.install-commands::before{content:"npm install -g @star1xr/rootline\A rootline doctor";grid-area:1 / 1;white-space:pre-wrap;visibility:hidden;pointer-events:none;min-height:4rem;padding:.65rem .85rem;font:.84rem/1.55 var(--mono);overflow-wrap:anywhere}
+.install-commands.is-typing code::after { content: "▌"; color:#fff; opacity:1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead, .masthead::before, .masthead nav a::after, .install-commands code { transition: none; }
+}
+
+#ascii-field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.top .wrap,.install-band .wrap,.reference,footer .wrap{position:relative;z-index:2}
+.brand::before{display:none}.brand svg{width:30px;height:30px;flex:none}.brand{gap:.55rem}
+.nav-github span{font-family:var(--mono);font-size:.9em}
+.reference-label{display:block;color:var(--muted);margin-bottom:.5rem}
+.repo-link{font:600 .76rem/1.4 var(--mono);white-space:nowrap}
+.reference-intro{max-width:32rem;color:var(--muted);margin:1rem 0 1.6rem}
+.command-workbench{display:grid;grid-template-columns:minmax(12rem,.72fr) minmax(0,2fr);gap:clamp(1.25rem,4vw,3.8rem);align-items:start}
+.command-index>.label{display:block;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.command-choice{width:100%;display:grid;grid-template-columns:1.6rem 1fr auto;gap:.65rem;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--rule);padding:1rem .2rem;color:var(--muted)}
+.command-choice[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.command-choice[aria-pressed=true] .command-number{color:var(--accent)}
+.command-choice[aria-pressed=true] .choice-arrow{color:var(--accent)}
+.command-choice strong{display:block;font:700 1.2rem var(--mono);letter-spacing:-.045em}
+.command-choice small{display:block;font-size:.8rem}
+.command-number,.choice-arrow{font:.72rem var(--mono)}
+.command-detail{border:1px solid var(--rule);background:rgba(238,236,229,.88);padding:clamp(1rem,3vw,2.15rem);min-width:0}
+.detail-heading{display:flex;align-items:start;justify-content:space-between;gap:.7rem;margin-bottom:.65rem}
+.detail-heading .label{color:var(--muted);font-size:.68rem}
+.detail-heading h3{font:700 clamp(2.2rem,5vw,3.7rem)/1.05 var(--mono);letter-spacing:-.07em}
+.command-tag{font:.65rem var(--mono);border:1px solid var(--rule);padding:.32rem .5rem;white-space:nowrap}
+#command-description{color:var(--muted);min-height:3.2em;max-width:40rem}
+.command-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0}
+.field{display:grid;gap:.35rem;min-width:0}.field input{min-width:0}
+.option-toggles{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+.option-toggles label{display:flex;align-items:center;gap:.45rem;font-size:.87rem}
+.option-toggles input{width:17px;height:17px;min-height:0;accent-color:var(--ink)}
+.option-toggles code{color:var(--muted);font-size:.72rem}
+.terminal-label{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}
+.builder-snippet{background:var(--ink);color:var(--paper);align-items:stretch}
+.builder-snippet code{white-space:pre-wrap}.builder-snippet .copy{border-color:#596052}
+.terminal-prefix{padding:.68rem 0 .68rem .85rem;color:#e67562;font:.85rem/1.5 var(--mono)}
+.command-note{margin-top:1rem;font-size:.78rem;color:var(--muted)}
+.footer-links{display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:600px){.command-workbench{grid-template-columns:1fr;gap:1.3rem}.command-choice{padding:.75rem .2rem}.command-options{grid-template-columns:1fr}.reference-intro{margin-bottom:1rem}.brand svg{width:25px;height:25px}.brand{font-size:18px}.masthead nav{gap:10px;font-size:11px}.nav-github span{display:none}.repo-link{white-space:normal;text-align:right}}
+@media(prefers-reduced-motion:reduce){.install-commands.is-typing code::after{animation:none}}
+
+/* Keep the navigation at the sides of the viewport, inside the full-width glass layer. */
+.masthead{width:calc(100vw - 48px)}
+.masthead nav{margin-left:auto;justify-content:flex-end}
+@media(max-width:620px){.masthead{width:calc(100vw - 34px)}}
+</style>
+</head>
+<body>
+<canvas id="ascii-field" aria-hidden="true"></canvas>
+<div class="top" id="top">
+  <div class="header-slot">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Rootline home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+  <rect x="1" y="1" width="126" height="126" rx="18" fill="#222620"/>
+  <g stroke="#6b7567" stroke-width="1.5" fill="none"><path d="M18 22h14m-14 0v14m92 70H96m14 0V92M19 49v12m90 6v12"/><path d="M34 17h60M34 111h60" stroke-dasharray="2 5"/></g>
+  <path d="M28 34 78 22 103 41 52 53zM28 52l24 19 51-12M28 70l24 19 51-12M28 88l24 18 51-12" fill="none" stroke="#e8e9df" stroke-width="4" stroke-linejoin="bevel"/>
+  <path d="M52 53v18 18 17" stroke="#a2a89b" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M78 22 78 49 67 52 67 75 80 85 80 99" stroke="#bf4c3b" stroke-width="4" fill="none" stroke-linejoin="bevel"/>
+  <rect x="74" y="18" width="8" height="8" fill="#bf4c3b"/><rect x="76" y="95" width="8" height="8" fill="#bf4c3b"/>
+  <path d="M36 41l14 11m7-10 14-3M36 58l10 8M88 62l10-2" stroke="#9da794" stroke-width="2" stroke-linecap="square"/>
+</svg><span>Rootline</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#install">Use or install</a>
+        <a href="#commands">Commands</a>
+        <a class="nav-github" href="https://github.com/Star1xr/rootline" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+  </div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="label">RUST / 0.2.1</div>
+      <h1><span>Command</span> Reference</h1>
+      <p>Rootline reads a repository and reports its files, build systems and missing development tools. It runs locally, without an AI service.</p>
+    </div>
+  </div>
+</div>
+<main>
+  <section class="install-band" id="install" aria-labelledby="install-title">
+    <div class="wrap install">
+      <div>
+        <h2 id="install-title">Use or install</h2>
+        <p>Install the CLI with npm, or try it without a global installation using npx. Both need Node.js 18 or later.</p>
+      </div>
+      <div>
+        <fieldset class="methods">
+          <legend class="visually-hidden">Installation method</legend>
+          <label><input class="visually-hidden" type="radio" name="install-method" value="npm" checked><span>npm</span></label>
+          <label><input class="visually-hidden" type="radio" name="install-method" value="npx"><span>npx</span></label>
+        </fieldset>
+        <div class="snippet">
+          <div class="install-commands">
+            <code id="install-display" aria-hidden="true">npm install -g @star1xr/rootline
+rootline doctor</code><span id="install-announcement" class="visually-hidden" role="status"></span>
+          </div>
+          <button type="button" class="copy" aria-label="Copy selected commands">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap reference" id="commands" aria-labelledby="commands-title">
+    <div class="section-head">
+      <div><span class="label reference-label">CLI / 03 COMMANDS</span><h2 id="commands-title">Commands.</h2></div>
+      <a class="repo-link" href="https://github.com/Star1xr/rootline/blob/main/docs/usage.md" target="_blank" rel="noopener noreferrer">Full reference ↗</a>
+    </div>
+    <p class="reference-intro">Choose a command, set its options, then copy the result into your terminal.</p>
+    <div class="command-workbench">
+      <aside class="command-index" aria-label="Choose a command">
+        <span class="label">Command</span>
+        <div role="group" aria-label="Command selection">
+          <button class="command-choice" type="button" data-command="info" aria-pressed="true"><span class="command-number">01</span><span><strong>info</strong><small>Repository summary</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+          <button class="command-choice" type="button" data-command="scan" aria-pressed="false"><span class="command-number">02</span><span><strong>scan</strong><small>Files and manifests</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+          <button class="command-choice" type="button" data-command="doctor" aria-pressed="false"><span class="command-number">03</span><span><strong>doctor</strong><small>Build-tool checks</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </aside>
+      <div class="command-detail">
+        <div class="detail-heading"><div><span class="label" id="command-category">Repository summary</span><h3 id="command-name">info</h3></div><span class="command-tag" id="command-tag">DEFAULT</span></div>
+        <p id="command-description">Prints file counts, total size, recognized languages and project manifests. Running Rootline without a subcommand does the same thing.</p>
+        <div class="command-options">
+          <label class="field"><span class="label">Project path</span><input id="command-path" type="text" value="." autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span class="label">Scanner workers</span><input id="command-threads" type="number" min="1" max="64" placeholder="Auto" inputmode="numeric"></label>
+          <div class="option-toggles">
+            <label><input id="command-json" type="checkbox"> JSON output <code>--json</code></label>
+            <label><input id="command-quiet" type="checkbox"> Quiet <code>--quiet</code></label>
+          </div>
+        </div>
+        <div class="terminal-label"><span class="label">Command</span><span id="command-method" class="label">npm · Global</span></div>
+        <div class="snippet builder-snippet"><span class="terminal-prefix" aria-hidden="true">$</span><code id="built-command" aria-live="polite">rootline info --path .</code><button class="copy" type="button" aria-label="Copy generated command" data-copy-target="builder">Copy</button></div>
+        <p class="command-note" id="command-note">Doctor warnings do not mean a project is guaranteed to fail. See the <a href="https://github.com/Star1xr/rootline/blob/main/docs/usage.md#exit-codes" target="_blank" rel="noopener noreferrer">exit codes</a> for scripting.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-content meta">
+    <span>Rootline v0.2.1 · Development snapshot</span>
+    <span class="footer-links"><a href="https://github.com/Star1xr/rootline" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/Star1xr/rootline/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation ↗</a><a href="https://www.npmjs.com/package/@star1xr/rootline" target="_blank" rel="noopener noreferrer">npm ↗</a></span>
+  </div>
+</footer>
+<p id="copy-status" class="visually-hidden" role="status"></p>
+<script>
+// Navigation event handling adapted from Star1xr/star1xr.github.io.
+const navHeader = document.querySelector('.masthead');
+const hero = document.querySelector('.top');
+  const navLinks=navHeader.querySelectorAll('a');
+  const pointerNavigation=()=>navHeader.setAttribute('data-pointer-navigation','');
+  navHeader.addEventListener('pointerdown',pointerNavigation,{passive:true});
+  navHeader.addEventListener('touchstart',pointerNavigation,{passive:true});
+  navHeader.addEventListener('mousedown',pointerNavigation,{passive:true});
+  document.addEventListener('keydown',()=>navHeader.removeAttribute('data-pointer-navigation'),true);
+  navLinks.forEach(link=>link.addEventListener('click',event=>{
+    if(!navHeader.hasAttribute('data-pointer-navigation')||event.detail===0)return;
+    // Leave ordinary anchor navigation intact, then release touch-created focus.
+    requestAnimationFrame(()=>{
+      const active=document.activeElement;
+      if(active===link||active?.matches('#top,#install,#commands'))active.blur();
+    });
+  }));
+
+  const sectionNavLinks=[...navHeader.querySelectorAll('nav a[href^="#"]')];
+  let selectedNavSection=null,sectionNavPending=false,sectionNavTimer=0,sectionNavFrame=0;
+  function renderSectionSelection(){
+    sectionNavLinks.forEach(link=>{
+      if(link.getAttribute('href')==='#'+selectedNavSection)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function validateSectionSelection(){
+    if(!selectedNavSection)return;
+    const target=document.getElementById(selectedNavSection);
+    if(!target)return;
+    const y=window.scrollY,r=target.getBoundingClientRect();
+    const offset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+    const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+    const destination=Math.max(0,Math.min(max,y+r.top-offset));
+    // For short sections at the document end, the scroll destination can be clamped.
+    const inside=(r.top<=offset+14&&r.bottom>offset+14)||Math.abs(y-destination)<=18;
+    if(!inside){selectedNavSection=null;renderSectionSelection();}
+  }
+  function settleSectionSelection(){
+    clearTimeout(sectionNavTimer);
+    sectionNavTimer=setTimeout(()=>{sectionNavPending=false;validateSectionSelection()},220);
+  }
+  function selectSection(hash){
+    selectedNavSection=sectionNavLinks.some(link=>link.getAttribute('href')===hash)?hash.slice(1):null;
+    sectionNavPending=!!selectedNavSection;renderSectionSelection();settleSectionSelection();
+  }
+  sectionNavLinks.forEach(link=>link.addEventListener('click',()=>selectSection(link.getAttribute('href'))));
+  addEventListener('hashchange',()=>selectSection(location.hash));
+  navHeader.addEventListener('touchstart',()=>navHeader.setAttribute('data-touch-navigation',''),{passive:true});
+  navHeader.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')navHeader.setAttribute('data-touch-navigation','');else if(event.pointerType==='mouse')navHeader.removeAttribute('data-touch-navigation')},{passive:true});
+  navHeader.addEventListener('pointermove',event=>{if(event.pointerType==='mouse')navHeader.removeAttribute('data-touch-navigation')},{passive:true});
+  addEventListener('scroll',()=>{
+    if(sectionNavPending){settleSectionSelection();return}
+    if(selectedNavSection&&!sectionNavFrame)sectionNavFrame=requestAnimationFrame(()=>{sectionNavFrame=0;validateSectionSelection()});
+  },{passive:true});
+  selectSection(location.hash);
+  let navFrame=0, floating=false, dark=false;
+  function updateNavigation(){
+    navFrame=0;
+    const y=window.scrollY;
+    const shouldFloat=floating?y>25:y>65;
+    if(shouldFloat!==floating){floating=shouldFloat;navHeader.classList.toggle('is-floating',floating)}
+    const r=hero.getBoundingClientRect();
+    const center=navHeader.offsetHeight/2;
+    // Match the page section at the pill center, with a small hysteresis at the halftone edge.
+    const edge=dark?0:12;
+    const shouldDark=floating&&r.top+edge<center&&r.bottom-edge>center;
+    if(shouldDark!==dark){dark=shouldDark;navHeader.classList.toggle('on-dark',dark)}
+  }
+  function scheduleNavigation(){if(!navFrame)navFrame=requestAnimationFrame(updateNavigation)}
+  addEventListener('scroll',scheduleNavigation,{passive:true});
+  addEventListener('resize',scheduleNavigation,{passive:true});
+  updateNavigation();
+
+const methods = document.querySelector('.methods');
+const installDisplay=document.querySelector('#install-display');
+const installAnnouncement=document.querySelector('#install-announcement');
+const commandSets={npm:'npm install -g @star1xr/rootline\nrootline doctor',npx:'npx @star1xr/rootline doctor'};
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let activeMethod='npm',typingFrame=0,typingGeneration=0;
+function typeInstall(value, animate){
+  cancelAnimationFrame(typingFrame);
+  const gen=++typingGeneration;
+  const area=installDisplay.parentElement;
+  installAnnouncement.textContent=value;
+  if(!animate||reduceMotion.matches){installDisplay.textContent=value;area.classList.remove('is-typing');return;}
+  installDisplay.textContent='';
+  area.classList.add('is-typing');
+  const start=performance.now();
+  const speed=Math.max(13,Math.min(24,650/value.length));
+  function tick(now){
+    if(gen!==typingGeneration)return;
+    const n=Math.min(value.length,Math.floor((now-start)/speed)+1);
+    installDisplay.textContent=value.slice(0,n);
+    if(n<value.length)typingFrame=requestAnimationFrame(tick);
+    else area.classList.remove('is-typing');
+  }
+  typingFrame=requestAnimationFrame(tick);
+}
+const commandData={
+  info:{category:'Repository summary',tag:'DEFAULT',description:'Prints file counts, total size, recognized languages and project manifests. Running Rootline without a subcommand does the same thing.',note:'info and scan return the same report in version 0.2.1.'},
+  scan:{category:'Files and manifests',tag:'REPORT',description:'Inspect a directory and list recognized build manifests, languages and file counts. Choose JSON output to use the result in scripts.',note:'The scan skips common generated directories and respects local ignore rules.'},
+  doctor:{category:'Build-tool checks',tag:'CHECK',description:'Looks for the tools needed by detected project types and reports basic Cargo manifest problems. It never runs build scripts.',note:'A missing-tool warning does not prove a build will fail. Doctor returns exit code 1 only when it finds an error.'}
+};
+const choices=[...document.querySelectorAll('.command-choice')];
+const pathInput=document.querySelector('#command-path'),threads=document.querySelector('#command-threads'),json=document.querySelector('#command-json'),quiet=document.querySelector('#command-quiet');
+const built=document.querySelector('#built-command');
+let selectedCommand='info';
+function safePath(value){
+  const clean=value.trim()||'.';
+  if(/^[A-Za-z0-9_./:\\-]+$/.test(clean))return clean;
+  return "'"+clean.replace(/'/g,"'\\''")+"'";
+}
+function refreshCommand(){
+  const method=activeMethod==='npm'?'rootline':'npx @star1xr/rootline';
+  let value=method+' '+selectedCommand+' --path '+safePath(pathInput.value);
+  const n=Number(threads.value);
+  if(threads.value&&Number.isInteger(n)&&n>=1&&n<=64)value+=' --threads '+n;
+  if(json.checked)value+=' --json';
+  if(quiet.checked)value+=' --quiet';
+  built.textContent=value;
+  document.querySelector('#command-method').textContent=activeMethod==='npm'?'npm · Global':'npx · Run directly';
+}
+function updateInstallMethod(animate=true){
+  const next=methods.querySelector('input:checked').value;
+  const changed=next!==activeMethod;activeMethod=next;
+  typeInstall(commandSets[next],animate&&changed);
+  refreshCommand();
+}
+function selectCommand(command){
+  if(!commandData[command])return;
+  selectedCommand=command;
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.command===command)));
+  const data=commandData[command];
+  document.querySelector('#command-category').textContent=data.category;
+  document.querySelector('#command-name').textContent=command;
+  document.querySelector('#command-tag').textContent=data.tag;
+  document.querySelector('#command-description').textContent=data.description;
+  document.querySelector('#command-note').textContent=data.note;
+  refreshCommand();
+}
+let initialTyped=false, initialObserver=null;
+function initialType(){
+  if(initialTyped)return;
+  initialTyped=true;initialObserver?.disconnect();
+  typeInstall(commandSets[activeMethod],true);
+}
+methods.addEventListener('change',()=>{
+  initialTyped=true;initialObserver?.disconnect();updateInstallMethod(true);
+});
+window.addEventListener('pageshow',event=>{if(event.persisted){initialTyped=true;initialObserver?.disconnect();updateInstallMethod(false)}});
+
+choices.forEach(b=>b.addEventListener('click',()=>selectCommand(b.dataset.command)));
+for(const el of [pathInput,threads])el.addEventListener('input',refreshCommand);
+threads.addEventListener('change',()=>{if(threads.value){const n=Number(threads.value);threads.value=Number.isFinite(n)?String(Math.max(1,Math.min(64,Math.floor(n)))):'';}refreshCommand()});
+json.addEventListener('change',()=>{if(json.checked)quiet.checked=false;refreshCommand()});
+quiet.addEventListener('change',()=>{if(quiet.checked)json.checked=false;refreshCommand()});
+selectCommand('info');updateInstallMethod(false);
+if(reduceMotion.matches){initialTyped=true}
+else{
+  installDisplay.textContent='';
+  if('IntersectionObserver' in window){
+    initialObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))initialType()},{threshold:0.15});
+    initialObserver.observe(installDisplay.parentElement);
+  }else initialType();
+}
+
+
+function copyWithSelection(value, button) {
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.readOnly = true;
+  field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+  document.body.append(field);
+  field.focus({preventScroll: true});
+  field.select();
+  try {
+    if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+  } finally {
+    field.remove();
+    button.focus({preventScroll: true});
+  }
+}
+
+const copyStatus = document.querySelector('#copy-status');
+for (const button of document.querySelectorAll('.copy')) {
+  let reset;
+  const label = button.getAttribute('aria-label');
+  button.addEventListener('click', async () => {
+    const source = button.previousElementSibling;
+    const value=button.closest('.install')?commandSets[activeMethod]:button.dataset.copyTarget==='builder'?built.textContent:source.textContent;
+    let copied = false;
+    try {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        copyWithSelection(value, button);
+      }
+      copied = true;
+    } catch {
+      // The command stays selectable if clipboard access is blocked.
+    }
+    const feedback = copied ? 'Copied' : 'Failed';
+    button.textContent = feedback;
+    button.setAttribute('aria-label', label + ' — ' + feedback);
+    copyStatus.textContent = copied ? 'Copied: ' + value : 'Copy unavailable. Select and copy the command manually.';
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      button.textContent = 'Copy';
+      button.setAttribute('aria-label', label);
+    }, 2000);
+  });
+}
+
+// The ASCII background is decorative, rendered behind all controls.
+const ascii=document.querySelector('#ascii-field'),ctx=ascii.getContext('2d');
+const glyphs='01/\\|+-.:;<>[]{}*#';
+let aw=0,ah=0,grid=24,lastAscii=0,asciiFrame=0,asciiDirty=true;
+let quietAreas=[];
+function measureAscii(){
+  const dpr=Math.min(devicePixelRatio||1,1.5);
+  aw=innerWidth;ah=innerHeight;grid=aw<600?22:25;
+  ascii.width=Math.round(aw*dpr);ascii.height=Math.round(ah*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  asciiDirty=true;
+}
+function drawAscii(now){
+  asciiFrame=0;
+  if(document.hidden)return;
+  if(!asciiDirty&&now-lastAscii<85&&!reduceMotion.matches){asciiFrame=requestAnimationFrame(drawAscii);return}
+  lastAscii=now;asciiDirty=false;
+  const darkBottom=hero.getBoundingClientRect().bottom;
+  ctx.clearRect(0,0,aw,ah);
+  ctx.font='11px ui-monospace, SFMono-Regular, Consolas, monospace';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const t=reduceMotion.matches?0:now*.00055;
+  quietAreas=[...document.querySelectorAll('.hero h1,.hero p,.hero .label,.install .wrap,.reference .section-head,.reference-intro,.command-index,.command-detail,.footer-content')].map(e=>e.getBoundingClientRect());
+  for(let y=grid*.5;y<ah;y+=grid){
+    const darker=y<darkBottom;
+    for(let x=grid*.5;x<aw;x+=grid){
+      const col=Math.floor(x/grid),row=Math.floor(y/grid);
+      const wave=(Math.sin(col*.49+row*.28-t*1.9)+Math.cos(row*.4-col*.15+t*1.1)+2)/4;
+      const hash=Math.abs(Math.sin(col*12.9898+row*78.233)*43758.5453)%1;
+      const quiet=quietAreas.some(r=>x>r.left-10&&x<r.right+10&&y>r.top-8&&y<r.bottom+8);
+      if(hash>.55+wave*.25)continue;
+      const alpha=(darker?.055:.037)+wave*(darker?.14:.10);
+      const a=alpha*(quiet?.24:1);
+      ctx.fillStyle=darker?'rgba(220,226,209,'+a+')':'rgba(74,87,71,'+a+')';
+      const index=(Math.floor(wave*(glyphs.length-1)+hash*4+t*1.4)%glyphs.length+glyphs.length)%glyphs.length;
+      ctx.fillText(glyphs[index],x,y);
+    }
+  }
+  if(!reduceMotion.matches)asciiFrame=requestAnimationFrame(drawAscii);
+}
+function scheduleAscii(){asciiDirty=true;if(!asciiFrame)asciiFrame=requestAnimationFrame(drawAscii)}
+measureAscii();scheduleAscii();
+addEventListener('resize',()=>{measureAscii();scheduleAscii()},{passive:true});
+addEventListener('scroll',scheduleAscii,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleAscii();else{cancelAnimationFrame(asciiFrame);asciiFrame=0}});
+reduceMotion.addEventListener('change',scheduleAscii);
+</script>
+</body>
+</html>
