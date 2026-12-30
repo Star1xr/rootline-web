@@ -37,11 +37,11 @@ button { cursor: pointer; }
 /* Header geometry and interaction styles from Star1xr/star1xr.github.io. */
 .header-slot { height: var(--masthead-height); }
 .masthead { position: fixed; z-index: 19; top: 0; left: 50%; transform: translateX(-50%); width: calc(min(100%, 1440px) - 2 * clamp(22px, 5vw, 80px)); height: var(--masthead-height); display: flex; align-items: center; justify-content: space-between; color: var(--paper); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.45; transition: color .32s ease; }
-.masthead::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: calc(100vw - 24px); height: 56px; border-radius: 21px; z-index: -1; pointer-events: none; opacity: 0; background-color: rgba(224,222,215,.45); backdrop-filter: blur(0px) saturate(1); -webkit-backdrop-filter: blur(0px) saturate(1); transition: opacity .65s ease, backdrop-filter .65s ease, -webkit-backdrop-filter .65s ease, background-color .32s ease; }
+.masthead::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: calc(100vw - 24px); height: 56px; border-radius: 21px; z-index: -1; pointer-events: none; opacity: 0; background-color: rgba(224,222,215,.31); backdrop-filter: blur(0px) saturate(1); -webkit-backdrop-filter: blur(0px) saturate(1); transition: opacity .65s ease, backdrop-filter .65s ease, -webkit-backdrop-filter .65s ease, background-color .32s ease; }
 .masthead.is-floating { color: #141a16; }
-.masthead.is-floating::before { opacity: 1; backdrop-filter: blur(21px) saturate(1.12); -webkit-backdrop-filter: blur(21px) saturate(1.12); }
+.masthead.is-floating::before { opacity: 1; backdrop-filter: blur(38px) saturate(1.18); -webkit-backdrop-filter: blur(38px) saturate(1.18); }
 .masthead.is-floating.on-dark { color: #f0f2ed; }
-.masthead.is-floating.on-dark::before { background-color: rgba(35,35,35,.48); }
+.masthead.is-floating.on-dark::before { background-color: rgba(35,35,35,.33); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .masthead.is-floating::before { background-color: #deddd7; }
   .masthead.is-floating.on-dark::before { background-color: #363636; }
@@ -182,6 +182,11 @@ footer { border-top: 1px solid var(--rule); }
 .masthead{width:calc(100vw - 48px)}
 .masthead nav{margin-left:auto;justify-content:flex-end}
 @media(max-width:620px){.masthead{width:calc(100vw - 34px)}}
+/* Touch and mouse input must not leave a focus ring; Tab navigation retains one. */
+a,button,input,label{-webkit-tap-highlight-color:transparent}
+html[data-pointer-input] :is(a,button,input):focus{outline:none!important;box-shadow:none!important}
+html[data-pointer-input] .methods input:focus+span{outline:none!important;box-shadow:none!important}
+#command-json,#command-quiet{accent-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -281,6 +286,13 @@ rootline doctor</code><span id="install-announcement" class="visually-hidden" ro
 </footer>
 <p id="copy-status" class="visually-hidden" role="status"></p>
 <script>
+const pointerMode=()=>document.documentElement.setAttribute('data-pointer-input','');
+document.addEventListener('pointerdown',pointerMode,{passive:true,capture:true});
+document.addEventListener('touchstart',pointerMode,{passive:true,capture:true});
+document.addEventListener('mousedown',pointerMode,{passive:true,capture:true});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Tab')document.documentElement.removeAttribute('data-pointer-input');
+},true);
 // Navigation event handling adapted from Star1xr/star1xr.github.io.
 const navHeader = document.querySelector('.masthead');
 const hero = document.querySelector('.top');
