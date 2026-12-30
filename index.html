@@ -41,10 +41,10 @@ button { cursor: pointer; }
 .masthead.is-floating { color: #141a16; }
 .masthead.is-floating::before { opacity: 1; backdrop-filter: blur(38px) saturate(1.18); -webkit-backdrop-filter: blur(38px) saturate(1.18); }
 .masthead.is-floating.on-dark { color: #f0f2ed; }
-.masthead.is-floating.on-dark::before { background-color: rgba(35,35,35,.33); }
+.masthead.on-dark::before { background-color: rgba(35,35,35,.33); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .masthead.is-floating::before { background-color: #deddd7; }
-  .masthead.is-floating.on-dark::before { background-color: #363636; }
+  .masthead.on-dark::before { background-color: #363636; }
 }
 .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 23.28px; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
 .brand::before { content: ""; width: .65rem; height: .65rem; background: #e67562; }
@@ -61,8 +61,10 @@ button { cursor: pointer; }
 .hero { padding-block: clamp(2.8rem, 6vw, 5.4rem) clamp(2.7rem, 5.6vw, 4.8rem); }
 .hero .label { color: #bdc9ae; }
 h1, h2, h3, p { margin: 0; }
-h1 { margin-block: .55rem 1.25rem; font-size: clamp(3.2rem, 8.8vw, 8rem); letter-spacing: -.085em; line-height: .91; }
+h1 { margin-block: .55rem 1.25rem; font-size: clamp(3.2rem, 8.8vw, 8rem); letter-spacing: -.048em; line-height: .98; }
 h1 span { display: block; }
+.hero h1 span:first-child{transform:translateX(-.039em)}
+.hero h1 span:last-child{transform:translateX(-.057em)}
 .hero p { max-width: 36rem; color: #d5d8cd; font-size: clamp(1rem, 2vw, 1.2rem); }
 .install { display: grid; grid-template-columns: 1fr 1.6fr; align-items: center; gap: 1.25rem 3rem; padding: 1.65rem 0; }
 .install-band { background: #e0dfd6; border-bottom: 1px solid var(--rule); }
@@ -217,7 +219,7 @@ html[data-pointer-input] .methods input:focus+span{outline:none!important;box-sh
   <div class="wrap">
     <div class="hero">
       <div class="label">RUST / 0.2.1</div>
-      <h1><span>Command</span> Reference</h1>
+      <h1><span>Command</span><span>Reference</span></h1>
       <p>Rootline reads a repository and reports its files, build systems and missing development tools. It runs locally, without an AI service.</p>
     </div>
   </div>
@@ -359,7 +361,7 @@ const hero = document.querySelector('.top');
     const center=navHeader.offsetHeight/2;
     // Match the page section at the pill center, with a small hysteresis at the halftone edge.
     const edge=dark?0:12;
-    const shouldDark=floating&&r.top+edge<center&&r.bottom-edge>center;
+    const shouldDark=r.top+edge<center&&r.bottom-edge>center;
     if(shouldDark!==dark){dark=shouldDark;navHeader.classList.toggle('on-dark',dark)}
   }
   function scheduleNavigation(){if(!navFrame)navFrame=requestAnimationFrame(updateNavigation)}
